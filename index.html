@@ -11,6 +11,10 @@
 </head>
 <body>
 
+<div class="demo-banner">
+  <b>نموذج عرض</b> — هاد الموقع ماشي الموقع الرسمي ديال المطعم. الأثمنة والتصاور تجريبية، والطلب ما كيتصيفطش لأي بلاصة.
+</div>
+
 <header class="top">
   <a class="brand" href="#top">
     <span class="mark">ألوان الزيتون</span>
@@ -19,7 +23,7 @@
   <nav class="nav">
     <a href="#menu">القائمة</a>
     <a href="#info">المطعم</a>
-    <a href="tel:+212535538984" class="phone">0535 53 89 84</a>
+    <span class="phone" title="رقم من الإعلانات العمومية">0535 53 89 84</span>
   </nav>
   <button class="cartbtn" id="cartOpen" aria-label="السلة">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg>
@@ -35,7 +39,7 @@
     <p class="lead">مطعم ألوان الزيتون فمكناس. كناكلو فالمطعم، ولا كتاخدو معاك، ولا كنوصلوه ليك حتى لباب الدار.</p>
     <div class="cta">
       <a class="btn primary" href="#menu">شوف القائمة واطلب</a>
-      <a class="btn ghost" href="tel:+212535538984">طلب بالتيليفون</a>
+      <a class="btn ghost" href="#menu">شوف القائمة</a>
     </div>
   </div>
 </section>
@@ -59,7 +63,7 @@
     <ul class="hours">
       <li><span>الاثنين - الأحد</span><b>11:00 - 00:00</b></li>
     </ul>
-    <p class="tel"><a href="tel:+212535538984">0535 53 89 84</a></p>
+    <p class="tel">0535 53 89 84 <span class="src">(رقم من الإعلانات العمومية)</span></p>
     <p class="map"><a href="https://www.google.com/maps/search/?api=1&query=%D8%A3%D9%84%D9%88%D8%A7%D9%86+%D8%A7%D9%84%D8%B2%D9%8A%D8%AA%D9%88%D9%86+Alwan+Zitoun+Meknes" target="_blank" rel="noopener">شوف الموقع فالخريطة</a></p>
   </div>
   <div class="infocard soft">
@@ -67,15 +71,15 @@
     <ol class="steps">
       <li>ختار اللي بغيتي من القائمة وزيدو للسلة.</li>
       <li>ختار: تاكل فالمطعم، ولا تدي معاك، ولا توصيل.</li>
-      <li>كتب السمية والتيليفون، وصيفط الطلب فواتساب.</li>
+      <li>كتب السمية والتيليفون، وشوف كيفاش كيبان الطلب. فالموقع الحقيقي كيتصيفط مباشرة لواتساب المطعم.</li>
     </ol>
-    <p class="note">الدفع كيتم فالمطعم ولا عند التسليم. ما كاين حتى خلاص أونلاين.</p>
+    <p class="note">الدفع كيتم فالمطعم ولا عند التسليم. ما كاين حتى خلاص أونلاين. هاد النسخة نموذج عرض، ما كتصيفطش طلبات.</p>
   </div>
 </section>
 
 <footer class="foot">
-  <p>ألوان الزيتون · مكناس · <a href="tel:+212535538984">0535 53 89 84</a></p>
-  <p class="demo">موقع تجريبي (نموذج) — الأثمنة والتصاور للعرض فقط. التصاور من Wikimedia Commons.</p>
+  <p>ألوان الزيتون · مكناس</p>
+  <p class="demo">نموذج عرض (portfolio demo) — ماشي الموقع الرسمي ديال المطعم. الأثمنة، التصاور والطلب تجريبيين. التصاور من Wikimedia Commons.</p>
 </footer>
 
 <div class="overlay" id="overlay" hidden></div>
@@ -99,11 +103,23 @@
       <input id="phone" required placeholder="التيليفون" inputmode="tel" autocomplete="tel">
       <input id="addr" placeholder="العنوان (إلا كان توصيل)">
       <textarea id="note" rows="2" placeholder="ملاحظة (اختياري)"></textarea>
-      <button type="submit" class="btn primary wide">صيفط الطلب فواتساب</button>
+      <button type="submit" class="btn primary wide">شوف الطلب</button>
     </form>
     <p class="hint" id="hint"></p>
   </div>
 </aside>
+
+<div class="modal" id="modal" hidden>
+  <div class="modalbox">
+    <h3>الطلب كيطلع بهاد الشكل</h3>
+    <pre id="preview"></pre>
+    <p class="modnote">هادشي تجريبي: ما تصيفطش حتى طلب. فالموقع الحقيقي، هاد النص كيمشي مباشرة لواتساب المطعم.</p>
+    <div class="modalfoot">
+      <button class="btn ghost dark" id="copyBtn" type="button">نسخ النص</button>
+      <button class="btn primary" id="modalClose" type="button">سد</button>
+    </div>
+  </div>
+</div>
 
 <script src="app.js"></script>
 </body>

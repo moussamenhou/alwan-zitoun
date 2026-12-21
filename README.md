@@ -1,17 +1,19 @@
-# Alwan Zitoun — restaurant site (demo)
+# Alwan Zitoun — restaurant site (portfolio demo)
 
 A single-page restaurant site in Arabic (RTL): menu with categories, a cart that survives a refresh,
-delivery / pickup / dine-in modes, and an order that is sent straight to the restaurant's WhatsApp
-with the full order text. No backend, no build step, no dependencies.
+delivery / pickup / dine-in modes, and an order that is assembled and previewed on the page.
+No framework, no build step, no backend, no dependencies.
 
-## What is real and what is not
+## Demo, not a shop
 
-- Restaurant facts (name, address, phone, hours, cuisine) come from public listings.
-- Prices, the menu text and the food photos are illustrative, for the demo only.
-- The order button opens WhatsApp with a pre-filled message; nothing is charged online.
+- This is a portfolio sample, not the restaurant's official site, and it says so at the top of the page.
+- Prices, menu text and food photos are illustrative.
+- Submitting the order shows the exact message a real deployment would send. Nothing is transmitted,
+  and there is no link to any phone number.
+- Restaurant name, address and hours come from public listings.
 
 ## Structure
 
-- `index.html` — markup and the cart drawer
-- `styles.css` — layout, RTL, responsive
-- `app.js` — menu data, cart (localStorage), totals, delivery rule, WhatsApp order
+- `index.html` — markup, cart drawer, order preview
+- `styles.css` — layout, RTL, responsive, motion
+- `app.js` — menu data, cart (localStorage), totals, delivery rule, order preview

@@ -116,7 +116,16 @@ el('modes').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   mode = b.dataset.mode;
   el('modes').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
-  render();
+  el('modalClose').onclick = () => { el('modal').hidden = true; };
+el('modal').addEventListener('click', e => { if (e.target === el('modal')) el('modal').hidden = true; });
+el('copyBtn').onclick = async () => {
+  const t = el('preview').textContent;
+  try { await navigator.clipboard.writeText(t); el('copyBtn').textContent = 'تنسخ'; }
+  catch { el('copyBtn').textContent = 'ما قدرتش ننسخ'; }
+  setTimeout(() => { el('copyBtn').textContent = 'نسخ النص'; }, 1600);
+};
+
+render();
 if (location.hash === '#cart') openDrawer();
 
 /* ---- motion: reveal on scroll, header shrink, badge pop ---- */
@@ -185,9 +194,9 @@ el('orderForm').addEventListener('submit', e => {
     note ? `ملاحظة: ${note}` : ''
   ].filter(Boolean).join('\n');
 
-  const url = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
-  el('hint').textContent = 'كنفتح ليك واتساب باش تصيفط الطلب…';
-  window.open(url, '_blank');
+  el('preview').textContent = msg;
+  el('modal').hidden = false;
+  el('hint').textContent = '';
 });
 
 render();
