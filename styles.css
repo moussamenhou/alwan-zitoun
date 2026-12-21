@@ -107,3 +107,42 @@ input:focus,textarea:focus{outline:2px solid #bcd0c6;outline-offset:1px}
   .info{grid-template-columns:1fr}
   .hero{min-height:66vh}
 }
+
+/* ---------- motion ---------- */
+.top{transition:padding .25s ease, box-shadow .25s ease, background .25s ease}
+.top.shrunk{padding:8px 20px;box-shadow:0 6px 24px rgba(9,26,25,.18)}
+.btn{transition:transform .15s ease, background .2s ease, box-shadow .2s ease}
+.btn.primary:hover{box-shadow:0 8px 20px rgba(201,162,39,.35)}
+.dish{transition:transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, border-color .3s ease}
+.dish img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.dish:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(13,43,42,.12);border-color:#d3c8ae}
+.dish:hover img{transform:scale(1.05)}
+.add{transition:background .18s ease,color .18s ease,transform .12s ease}
+.add:active{transform:scale(.96)}
+.badge{transition:transform .2s ease}
+.badge.pop{animation:pop .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.45)}100%{transform:scale(1)}}
+.filters button{transition:background .2s ease,color .2s ease,border-color .2s ease,transform .15s ease}
+.filters button:active{transform:scale(.96)}
+.drawer{transition:transform .34s cubic-bezier(.2,.85,.25,1)}
+.overlay{opacity:0;transition:opacity .3s ease}
+.overlay.show{opacity:1}
+.ci{animation:slidein .28s ease both}
+@keyframes slidein{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion: no-preference){
+  .heroimg{animation:kenburns 26s ease-out both}
+  @keyframes kenburns{from{transform:scale(1.14)}to{transform:scale(1)}}
+  .herotext>*{animation:rise .8s cubic-bezier(.2,.8,.2,1) both}
+  .herotext>*:nth-child(1){animation-delay:.05s}
+  .herotext>*:nth-child(2){animation-delay:.14s}
+  .herotext>*:nth-child(3){animation-delay:.23s}
+  .herotext>*:nth-child(4){animation-delay:.32s}
+  @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  .reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+  .reveal.in{opacity:1;transform:none}
+}
+@media (prefers-reduced-motion: reduce){
+  .heroimg,.herotext>*,.ci{animation:none!important}
+  .reveal{opacity:1!important;transform:none!important}
+}

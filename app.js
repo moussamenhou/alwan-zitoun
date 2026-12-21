@@ -59,6 +59,7 @@ function save(){ localStorage.setItem('alwan_cart', JSON.stringify(cart)); rende
 function addToCart(id){
   cart[id] = (cart[id] || 0) + 1;
   save(); openDrawer();
+  const b = el('cartCount'); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop');
 }
 
 function changeQty(id, d){
@@ -117,11 +118,35 @@ el('modes').addEventListener('click', e => {
   el('modes').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b));
   render();
 if (location.hash === '#cart') openDrawer();
+
+/* ---- motion: reveal on scroll, header shrink, badge pop ---- */
+const io = ('IntersectionObserver' in window) ? new IntersectionObserver((entries) => {
+  entries.forEach((en, i) => {
+    if (en.isIntersecting){
+      const t = en.target;
+      setTimeout(() => t.classList.add('in'), Math.min(i * 70, 280));
+      io.unobserve(t);
+    }
+  });
+}, {threshold: .12, rootMargin: '0px 0px -8% 0px'}) : null;
+
+function observeNew(){
+  document.querySelectorAll('.dish, .infocard, .strip > div').forEach(n => {
+    n.classList.add('reveal');
+    if (io) io.observe(n); else n.classList.add('in');
+  });
+}
+observeNew();
+
+addEventListener('scroll', () => {
+  document.querySelector('.top').classList.toggle('shrunk', scrollY > 40);
+}, {passive: true});
+
 });
 
 /* ---- drawer ---- */
-function openDrawer(){ el('drawer').classList.add('open'); el('drawer').setAttribute('aria-hidden','false'); el('overlay').hidden = false; }
-function closeDrawer(){ el('drawer').classList.remove('open'); el('drawer').setAttribute('aria-hidden','true'); el('overlay').hidden = true; }
+function openDrawer(){ el('overlay').hidden = false; requestAnimationFrame(()=>el('overlay').classList.add('show')); el('drawer').classList.add('open'); el('drawer').setAttribute('aria-hidden','false'); }
+function closeDrawer(){ el('overlay').classList.remove('show'); setTimeout(()=>{ if(!el('drawer').classList.contains('open')) el('overlay').hidden = true; }, 300); el('drawer').classList.remove('open'); el('drawer').setAttribute('aria-hidden','true'); }
 el('cartOpen').onclick = openDrawer;
 el('cartClose').onclick = closeDrawer;
 el('overlay').onclick = closeDrawer;
