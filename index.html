@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ألوان الزيتون | مأكولات بحرية - مكناس</title>
+<meta name="description" content="ألوان الزيتون، مطعم مأكولات بحرية في مكناس. سمك طازج، قمرون، كلامار. طلب أونلاين أو بالتيليفون.">
+<meta name="theme-color" content="#0d2b2a">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>🐟</text></svg>">
+</head>
+<body>
+
+<header class="top">
+  <a class="brand" href="#top">
+    <span class="mark">ألوان الزيتون</span>
+    <span class="sub">مأكولات بحرية · مكناس</span>
+  </a>
+  <nav class="nav">
+    <a href="#menu">القائمة</a>
+    <a href="#info">المطعم</a>
+    <a href="tel:+212535538984" class="phone">0535 53 89 84</a>
+  </nav>
+  <button class="cartbtn" id="cartOpen" aria-label="السلة">
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg>
+    <span id="cartCount" class="badge" hidden>0</span>
+  </button>
+</header>
+
+<section class="hero" id="top">
+  <img class="heroimg" src="img/hero.jpg" alt="طبق مأكولات بحرية مشوية">
+  <div class="herotext">
+    <p class="kicker">طازج من البحر · كل يوم من 11:00 حتى 00:00</p>
+    <h1>سمك وقمرون وكلامار<br>بحال ما كاين فالبحر</h1>
+    <p class="lead">مطعم ألوان الزيتون فمكناس. كناكلو فالمطعم، ولا كتاخدو معاك، ولا كنوصلوه ليك حتى لباب الدار.</p>
+    <div class="cta">
+      <a class="btn primary" href="#menu">شوف القائمة واطلب</a>
+      <a class="btn ghost" href="tel:+212535538984">طلب بالتيليفون</a>
+    </div>
+  </div>
+</section>
+
+<section class="strip">
+  <div><strong>طازج كل يوم</strong><span>كنشريو السمك فالصباح</span></div>
+  <div><strong>توصيل فمكناس</strong><span>10 دراهم · فابور فوق 150 درهم</span></div>
+  <div><strong>مفتوح حتى نص الليل</strong><span>7 أيام فالأسبوع</span></div>
+</section>
+
+<main id="menu">
+  <h2 class="sechead">القائمة</h2>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</main>
+
+<section class="info" id="info">
+  <div class="infocard">
+    <h2>المطعم</h2>
+    <p>زنقة أحمد بن ادريس الملولي، الزيتون، مكناس</p>
+    <ul class="hours">
+      <li><span>الاثنين - الأحد</span><b>11:00 - 00:00</b></li>
+    </ul>
+    <p class="tel"><a href="tel:+212535538984">0535 53 89 84</a></p>
+    <p class="map"><a href="https://www.google.com/maps/search/?api=1&query=%D8%A3%D9%84%D9%88%D8%A7%D9%86+%D8%A7%D9%84%D8%B2%D9%8A%D8%AA%D9%88%D9%86+Alwan+Zitoun+Meknes" target="_blank" rel="noopener">شوف الموقع فالخريطة</a></p>
+  </div>
+  <div class="infocard soft">
+    <h2>كيفاش تطلب</h2>
+    <ol class="steps">
+      <li>ختار اللي بغيتي من القائمة وزيدو للسلة.</li>
+      <li>ختار: تاكل فالمطعم، ولا تدي معاك، ولا توصيل.</li>
+      <li>كتب السمية والتيليفون، وصيفط الطلب فواتساب.</li>
+    </ol>
+    <p class="note">الدفع كيتم فالمطعم ولا عند التسليم. ما كاين حتى خلاص أونلاين.</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>ألوان الزيتون · مكناس · <a href="tel:+212535538984">0535 53 89 84</a></p>
+  <p class="demo">موقع تجريبي (نموذج) — الأثمنة والتصاور للعرض فقط. التصاور من Wikimedia Commons.</p>
+</footer>
+
+<div class="overlay" id="overlay" hidden></div>
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawerhead">
+    <h3>السلة</h3>
+    <button id="cartClose" class="x" aria-label="سد">✕</button>
+  </div>
+  <div id="cartItems" class="cartitems"></div>
+  <div class="cartfoot">
+    <div class="row"><span>المجموع</span><b id="subtotal">0 درهم</b></div>
+    <div class="modes" id="modes">
+      <button data-mode="توصيل" class="on">توصيل</button>
+      <button data-mode="ناخدو معانا">ناخدو معانا</button>
+      <button data-mode="فالمطعم">فالمطعم</button>
+    </div>
+    <div class="row small" id="deliveryRow"><span>التوصيل</span><b id="deliveryFee">10 درهم</b></div>
+    <div class="row total"><span>الإجمالي</span><b id="total">0 درهم</b></div>
+    <form id="orderForm">
+      <input id="name" required placeholder="السمية" autocomplete="name">
+      <input id="phone" required placeholder="التيليفون" inputmode="tel" autocomplete="tel">
+      <input id="addr" placeholder="العنوان (إلا كان توصيل)">
+      <textarea id="note" rows="2" placeholder="ملاحظة (اختياري)"></textarea>
+      <button type="submit" class="btn primary wide">صيفط الطلب فواتساب</button>
+    </form>
+    <p class="hint" id="hint"></p>
+  </div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>
