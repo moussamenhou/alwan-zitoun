@@ -7,10 +7,14 @@ No framework, no build step, no backend, no dependencies.
 ## Demo, not a shop
 
 - This is a portfolio sample, not the restaurant's official site, and it says so at the top of the page.
-- Prices, menu text and food photos are illustrative.
+- The menu is a sample. Every price is blank on purpose and is filled in from the restaurant's own
+  list once they agree to the site, so no price, delivery fee or total is shown anywhere, including
+  the cart and the order preview.
+- The photos are illustrative (Wikimedia Commons), not the restaurant's own photographs.
 - Submitting the order shows the exact message a real deployment would send. Nothing is transmitted,
   and there is no link to any phone number.
-- Restaurant name, address and hours come from public listings.
+- Restaurant name, address and hours come from public listings. The opening time reads "every day
+  until midnight" because the listings disagree on the exact hour.
 
 ## Structure
 
