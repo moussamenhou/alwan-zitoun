@@ -1,24 +1,23 @@
 /* Alwan Zitoun - menu, cart and WhatsApp ordering (demo) */
-const WA = '212535538984';
-const DELIVERY = 10, FREE_FROM = 150;
+/* demo: no phone target, no invented prices or delivery fees */
 
 const MENU = [
-  {id:'platter', cat:'مشاوي', name:'طبق ألوان الزيتون', desc:'قمرون، كلامار، سمك مشوي، بلح البحر، بطاطا وسلطة', price:130, img:'img/hero.jpg'},
-  {id:'shrimp',  cat:'مشاوي', name:'قمرون مشوي', desc:'قمرون طازج على الفحم مع الثوم والليمون', price:85, img:'img/shrimp.jpg'},
-  {id:'calamari',cat:'مشاوي', name:'كلامار مقلي', desc:'حلقات كلامار مقرمشة، كتجي مع مايونيز', price:70, img:'img/calamari.jpg'},
-  {id:'fish',    cat:'مشاوي', name:'سمك مشوي بالوزن', desc:'سمك اليوم، كتختار من اللي كاين، الثمن للكيلو', price:90},
-  {id:'soup',    cat:'مقبلات', name:'سوب دي بيسون', desc:'حسوة سمك بالخضر، كتسخن وتشبع', price:28},
-  {id:'salad',   cat:'مقبلات', name:'سلطة مغربية', desc:'طماطم، خيار، بصلة، زيت الزيتون', price:20},
-  {id:'grill',   cat:'مقبلات', name:'سلطة مشوية', desc:'فلفل مشوي، طماطم، ثوم', price:25},
-  {id:'tacos',   cat:'ساندويتش', name:'تاكوس دي بيسون', desc:'سمك، بطاطا، جبن، صوص خاص', price:40, img:'img/tacos.jpg'},
-  {id:'tuna',    cat:'ساندويتش', name:'ساندويتش تونة', desc:'تونة، زيتون، خضر، خبز طري', price:25},
-  {id:'pizza',   cat:'ساندويتش', name:'بيتزا فروتي دي مير', desc:'قمرون، كلامار، جبن، صلصة طماطم', price:55},
-  {id:'tea',     cat:'مشروبات', name:'أتاي بالنعنع', desc:'أتاي مغربي', price:12},
-  {id:'juice',   cat:'مشروبات', name:'عصير برتقال', desc:'معصور فالحين', price:15},
-  {id:'water',   cat:'مشروبات', name:'ماء معدني', desc:'قنينة 50 سل', price:6},
+  {id:'platter', cat:'مشاوي', name:'طبق ألوان الزيتون', desc:'قمرون، كلامار، سمك مشوي، بلح البحر، بطاطا وسلطة', img:'img/hero.jpg'},
+  {id:'shrimp',  cat:'مشاوي', name:'قمرون مشوي', desc:'قمرون طازج على الفحم مع الثوم والليمون', img:'img/shrimp.jpg'},
+  {id:'calamari',cat:'مشاوي', name:'كلامار مقلي', desc:'حلقات كلامار مقرمشة، كتجي مع مايونيز', img:'img/calamari.jpg'},
+  {id:'fish',    cat:'مشاوي', name:'سمك مشوي بالوزن', desc:'سمك اليوم، كتختار من اللي كاين، الثمن للكيلو'},
+  {id:'soup',    cat:'مقبلات', name:'سوب دي بيسون', desc:'حسوة سمك بالخضر، كتسخن وتشبع'},
+  {id:'salad',   cat:'مقبلات', name:'سلطة مغربية', desc:'طماطم، خيار، بصلة، زيت الزيتون'},
+  {id:'grill',   cat:'مقبلات', name:'سلطة مشوية', desc:'فلفل مشوي، طماطم، ثوم'},
+  {id:'tacos',   cat:'ساندويتش', name:'تاكوس دي بيسون', desc:'سمك، بطاطا، جبن، صوص خاص', img:'img/tacos.jpg'},
+  {id:'tuna',    cat:'ساندويتش', name:'ساندويتش تونة', desc:'تونة، زيتون، خضر، خبز طري'},
+  {id:'pizza',   cat:'ساندويتش', name:'بيتزا فروتي دي مير', desc:'قمرون، كلامار، جبن، صلصة طماطم'},
+  {id:'tea',     cat:'مشروبات', name:'أتاي بالنعنع', desc:'أتاي مغربي'},
+  {id:'juice',   cat:'مشروبات', name:'عصير برتقال', desc:'معصور فالحين'},
+  {id:'water',   cat:'مشروبات', name:'ماء معدني', desc:'قنينة 50 سل'},
 ];
 
-const money = n => n + ' درهم';
+const money = () => '—';
 const el = id => document.getElementById(id);
 let cart = JSON.parse(localStorage.getItem('alwan_cart') || '{}');
 let mode = 'توصيل';
@@ -27,8 +26,8 @@ let mode = 'توصيل';
 const cats = ['الكل', ...new Set(MENU.map(m => m.cat))];
 el('filters').innerHTML = cats.map((c,i)=>`<button class="${i===0?'on':''}" data-cat="${c}">${c}</button>`).join('');
 el('grid').innerHTML = MENU.map(m => `
-  <article class="dish" data-cat="${m.cat}">
-    ${m.img ? `<img src="${m.img}" alt="${m.name}" loading="lazy">` : '<div class="ph" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M2 12c4-5 9-6 13-4 2 1 4 3 5 4-1 1-3 3-5 4-4 2-9 1-13-4z"/><circle cx="16" cy="11" r=".9" fill="currentColor"/></svg></div>'}
+  <article class="dish${m.img ? '' : ' noimg'}" data-cat="${m.cat}">
+    ${m.img ? `<img src="${m.img}" alt="${m.name}" loading="lazy">` : ''}
     <div class="body">
       <h3>${m.name}</h3>
       <p>${m.desc}</p>
@@ -72,9 +71,7 @@ function subtotal(){
   return Object.entries(cart).reduce((s,[id,q]) => s + (MENU.find(m=>m.id===id)?.price || 0) * q, 0);
 }
 function deliveryFee(){
-  const st = subtotal();
-  if (mode !== 'توصيل' || st === 0) return 0;
-  return st >= FREE_FROM ? 0 : DELIVERY;
+  return null; /* demo: the delivery price is the restaurant's to set */
 }
 
 function render(){
@@ -100,10 +97,10 @@ function render(){
   }
 
   const st = subtotal(), fee = deliveryFee();
-  el('subtotal').textContent = money(st);
+  el('subtotal').textContent = '—';
   el('deliveryRow').style.display = mode === 'توصيل' ? '' : 'none';
-  el('deliveryFee').textContent = fee === 0 && st >= FREE_FROM ? 'فابور' : money(fee);
-  el('total').textContent = money(st + fee);
+  el('deliveryFee').textContent = '—';
+  el('total').textContent = '—';
 }
 
 el('cartItems').addEventListener('click', e => {
@@ -175,7 +172,7 @@ el('orderForm').addEventListener('submit', e => {
 
   const lines = ids.map(id => {
     const m = MENU.find(x=>x.id===id);
-    return `• ${m.name} × ${cart[id]} = ${money(m.price * cart[id])}`;
+    return `• ${m.name} × ${cart[id]}`;
   });
   const st = subtotal(), fee = deliveryFee();
   const msg = [
@@ -183,14 +180,14 @@ el('orderForm').addEventListener('submit', e => {
     '',
     ...lines,
     '',
-    `المجموع: ${money(st)}`,
-    mode === 'توصيل' ? `التوصيل: ${fee === 0 ? 'فابور' : money(fee)}` : '',
-    `الإجمالي: ${money(st + fee)}`,
+    `المجموع: — (كيتحسب مع المطعم)`,
+    mode === 'توصيل' ? `التوصيل: — (كيتأكد مع المطعم)` : '',
+    `الإجمالي: —`,
     '',
     `النوع: ${mode}`,
     `السمية: ${name}`,
-    `التيليفون: ${phone}`,
-    addr ? `العنوان: ${addr}` : '',
+    `التيليفون: \u2066${phone}\u2069`,
+    addr ? `العنوان: \u2066${addr}\u2069` : '',
     note ? `ملاحظة: ${note}` : ''
   ].filter(Boolean).join('\n');
 

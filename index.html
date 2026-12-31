@@ -23,7 +23,7 @@
   <nav class="nav">
     <a href="#menu">القائمة</a>
     <a href="#info">المطعم</a>
-    <span class="phone" title="رقم من الإعلانات العمومية">0535 53 89 84</span>
+    <span class="phone" dir="ltr" title="رقم من الإعلانات العمومية">0535 53 89 84</span>
   </nav>
   <button class="cartbtn" id="cartOpen" aria-label="السلة">
     <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6 5 3H2"/></svg>
@@ -34,24 +34,25 @@
 <section class="hero" id="top">
   <img class="heroimg" src="img/hero.jpg" alt="طبق مأكولات بحرية مشوية">
   <div class="herotext">
-    <p class="kicker">طازج من البحر · كل يوم من 11:00 حتى 00:00</p>
+    <p class="kicker">طازج من البحر · مفتوح كل يوم حتى نص الليل</p>
     <h1>سمك وقمرون وكلامار<br>بحال ما كاين فالبحر</h1>
     <p class="lead">مطعم ألوان الزيتون فمكناس. كناكلو فالمطعم، ولا كتاخدو معاك، ولا كنوصلوه ليك حتى لباب الدار.</p>
     <div class="cta">
       <a class="btn primary" href="#menu">شوف القائمة واطلب</a>
-      <a class="btn ghost" href="#menu">شوف القائمة</a>
+      <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&query=%D8%A3%D9%84%D9%88%D8%A7%D9%86+%D8%A7%D9%84%D8%B2%D9%8A%D8%AA%D9%88%D9%86+Alwan+Zitoun+Meknes" target="_blank" rel="noopener">فين كاين المطعم</a>
     </div>
   </div>
 </section>
 
 <section class="strip">
-  <div><strong>طازج كل يوم</strong><span>كنشريو السمك فالصباح</span></div>
-  <div><strong>توصيل فمكناس</strong><span>10 دراهم · فابور فوق 150 درهم</span></div>
+  <div><strong>مأكولات بحرية</strong><span>سمك · قمرون · كلامار</span></div>
+  <div><strong>توصيل فمكناس</strong><span>الثمن كيتأكد مع المطعم</span></div>
   <div><strong>مفتوح حتى نص الليل</strong><span>7 أيام فالأسبوع</span></div>
 </section>
 
 <main id="menu">
   <h2 class="sechead">القائمة</h2>
+  <p class="pricenote">هاد النموذج بلا أثمنة: كل ثمن كيتملا من القائمة الحقيقية ديال المطعم.</p>
   <div class="filters" id="filters"></div>
   <div class="grid" id="grid"></div>
 </main>
@@ -61,9 +62,9 @@
     <h2>المطعم</h2>
     <p>زنقة أحمد بن ادريس الملولي، الزيتون، مكناس</p>
     <ul class="hours">
-      <li><span>الاثنين - الأحد</span><b>11:00 - 00:00</b></li>
+      <li><span>كل يوم</span><b>حتى نص الليل</b></li>
     </ul>
-    <p class="tel">0535 53 89 84 <span class="src">(رقم من الإعلانات العمومية)</span></p>
+    <p class="tel" dir="ltr">0535 53 89 84 <span class="src" dir="rtl">(رقم من الإعلانات العمومية)</span></p>
     <p class="map"><a href="https://www.google.com/maps/search/?api=1&query=%D8%A3%D9%84%D9%88%D8%A7%D9%86+%D8%A7%D9%84%D8%B2%D9%8A%D8%AA%D9%88%D9%86+Alwan+Zitoun+Meknes" target="_blank" rel="noopener">شوف الموقع فالخريطة</a></p>
   </div>
   <div class="infocard soft">
@@ -90,14 +91,15 @@
   </div>
   <div id="cartItems" class="cartitems"></div>
   <div class="cartfoot">
-    <div class="row"><span>المجموع</span><b id="subtotal">0 درهم</b></div>
+    <div class="row"><span>المجموع</span><b id="subtotal">—</b></div>
     <div class="modes" id="modes">
       <button data-mode="توصيل" class="on">توصيل</button>
       <button data-mode="ناخدو معانا">ناخدو معانا</button>
       <button data-mode="فالمطعم">فالمطعم</button>
     </div>
-    <div class="row small" id="deliveryRow"><span>التوصيل</span><b id="deliveryFee">10 درهم</b></div>
-    <div class="row total"><span>الإجمالي</span><b id="total">0 درهم</b></div>
+    <div class="row small" id="deliveryRow"><span>التوصيل</span><b id="deliveryFee">—</b></div>
+    <div class="row total"><span>الإجمالي</span><b id="total">—</b></div>
+    <p class="pricenote small">الأثمنة كيتحسبو مع المطعم، هاد النموذج ما كيعرضش أثمنة.</p>
     <form id="orderForm">
       <input id="name" required placeholder="السمية" autocomplete="name">
       <input id="phone" required placeholder="التيليفون" inputmode="tel" autocomplete="tel">
